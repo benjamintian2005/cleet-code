@@ -136,8 +136,10 @@ export async function POST(request: Request) {
     rawResponse = result.text;
     usage = result.usage;
   } catch (err) {
+    // The provider's own message is for the logs; it means nothing to a solver.
+    console.error("Code generation failed:", err);
     return NextResponse.json(
-      { error: err instanceof Error ? `Code generation failed: ${err.message}` : "Code generation failed." },
+      { error: "The coding model couldn't respond just now. That turn didn't count, so try again." },
       { status: 502 },
     );
   }
@@ -170,8 +172,9 @@ export async function POST(request: Request) {
       rawResults = { execError: stderr.trim() || stdout.trim() || "Runner produced no output." };
     }
   } catch (err) {
+    console.error("Sandbox execution failed:", err);
     return NextResponse.json(
-      { error: err instanceof Error ? `Sandbox execution failed: ${err.message}` : "Sandbox execution failed." },
+      { error: "The tests couldn't run just now. That turn didn't count, so try again." },
       { status: 502 },
     );
   } finally {

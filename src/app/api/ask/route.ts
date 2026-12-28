@@ -79,8 +79,10 @@ export async function POST(request: Request) {
       maxQuestions: MAX_QUESTIONS,
     });
   } catch (err) {
+    // The provider's own message is for the logs; it means nothing to a solver.
+    console.error("Persona reply failed:", err);
     return NextResponse.json(
-      { error: err instanceof Error ? `Persona reply failed: ${err.message}` : "Persona reply failed." },
+      { error: "The stakeholder couldn't answer just now. That question didn't count, so try again." },
       { status: 502 },
     );
   }

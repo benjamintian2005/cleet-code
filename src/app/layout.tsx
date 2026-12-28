@@ -51,7 +51,7 @@ const SITE_URL = resolveSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
-  title,
+  title: { default: title, template: "%s | Cleet Code" },
   description,
   openGraph: {
     title,
